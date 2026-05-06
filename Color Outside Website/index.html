@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Outside — Get Outside. Together.</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --green:    #3d6b35;
+  --green2:   #5a9e4b;
+  --orange:   #c85a18;
+  --orange2:  #e0732e;
+  --white:    #ffffff;
+  --offwhite: #f7f4ef;
+  --dark:     #2e2e2e;
+  --text:     #2c2c2c;
+  --muted:    #666;
+  --border:   #e0dbd2;
+}
+body { font-family: 'Montserrat', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+/* NAV */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  background: rgba(37,37,37,0.95); backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 66px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.nav-brand { font-size: 1rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange2); text-decoration: none; }
+.nav-menu { display: flex; align-items: center; list-style: none; }
+.nav-menu a { display: block; padding: 0 1rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; line-height: 66px; }
+.nav-menu a:hover { color: var(--white); }
+.nav-donate { background: var(--orange) !important; color: var(--white) !important; padding: 0 1.4rem !important; font-weight: 800 !important; }
+.nav-donate:hover { background: var(--orange2) !important; }
+
+/* HERO */
+#hero {
+  min-height: 100vh; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 7rem 2rem 5rem; overflow: hidden;
+  background: url('images/hero-bg.jpg') center 30% / cover no-repeat;
+}
+#hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.28) 40%, rgba(0,0,0,0.72) 100%);
+}
+.hero-content { position: relative; z-index: 2; }
+.hero-logo {
+  width: min(620px, 88vw); margin: 0 auto 2rem;
+  filter: drop-shadow(0 4px 40px rgba(0,0,0,0.7));
+  opacity: 0; transform: translateY(24px);
+  animation: up 1s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
+}
+.hero-logo svg { width: 100%; height: auto; display: block; }
+.hero-tagline {
+  font-size: clamp(0.62rem, 1.4vw, 0.78rem); font-weight: 700;
+  letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.65);
+  margin-bottom: 1rem;
+  opacity: 0; transform: translateY(12px);
+  animation: up 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s forwards;
+}
+.hero-headline {
+  font-family: 'Merriweather', serif;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem); font-weight: 700; font-style: italic;
+  color: var(--white); max-width: 620px; margin: 0 auto 2.2rem; line-height: 1.45;
+  opacity: 0; transform: translateY(12px);
+  animation: up 0.9s cubic-bezier(0.16,1,0.3,1) 0.65s forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  opacity: 0; transform: translateY(12px);
+  animation: up 0.9s cubic-bezier(0.16,1,0.3,1) 0.82s forwards;
+}
+@keyframes up { to { opacity:1; transform:translateY(0); } }
+
+.btn {
+  display: inline-block; text-decoration: none;
+  font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.95rem 2.2rem; border: none; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s; border-radius: 2px;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.btn-orange { background: var(--orange); color: var(--white); }
+.btn-orange:hover { background: var(--orange2); }
+.btn-green  { background: var(--green); color: var(--white); }
+.btn-green:hover  { background: var(--green2); }
+.btn-ghost  { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); }
+.btn-ghost:hover  { border-color: var(--white); }
+
+.scroll-hint {
+  position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
+}
+.scroll-hint span { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+.scroll-arrow { width: 22px; height: 22px; border-right: 2px solid rgba(255,255,255,0.35); border-bottom: 2px solid rgba(255,255,255,0.35); transform: rotate(45deg); animation: bounce 1.8s ease-in-out infinite; }
+@keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(4px)} }
+
+/* TICKER */
+.strip { background: var(--green); padding: 0.85rem 0; overflow: hidden; white-space: nowrap; }
+.strip-inner { display: inline-block; animation: tick 30s linear infinite; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--white); }
+@keyframes tick { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.sep { color: var(--orange2); margin: 0 1.4rem; }
+
+/* SHARED */
+section { padding: 6rem 2rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.eyebrow { display: inline-block; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.7rem; }
+.eyebrow::before { content: '— '; }
+h2.sh { font-family: 'Merriweather', serif; font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 700; line-height: 1.2; color: var(--dark); margin-bottom: 1.5rem; }
+h2.sh .g { color: var(--green); }
+h2.sh .o { color: var(--orange); }
+
+/* ABOUT */
+#about { background: var(--offwhite); }
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 0.5rem; }
+.about-img { border-radius: 4px; overflow: hidden; position: relative; box-shadow: 0 16px 60px rgba(0,0,0,0.18); }
+.about-img img { width: 100%; height: 420px; object-fit: cover; object-position: center 30%; display: block; }
+.about-img-badge {
+  position: absolute; bottom: 1.2rem; left: 1.2rem;
+  background: var(--orange); color: white;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.4rem 0.9rem; border-radius: 2px;
+}
+.about-text p { font-size: 0.97rem; line-height: 1.85; color: #444; margin-bottom: 1.1rem; }
+.about-text p strong { color: var(--dark); }
+.stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 4rem; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.stat-box { padding: 1.8rem 1.2rem; text-align: center; border-right: 1px solid var(--border); background: var(--white); transition: background 0.2s; }
+.stat-box:last-child { border-right: none; }
+.stat-box:hover { background: var(--offwhite); }
+.stat-n { font-family: 'Merriweather', serif; font-size: 2.6rem; font-weight: 700; line-height: 1; color: var(--orange); margin-bottom: 0.3rem; }
+.stat-n.g { color: var(--green); }
+.stat-l { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+
+/* PILLARS */
+#pillars { background: var(--dark); position: relative; overflow: hidden; }
+#pillars::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse at 0% 100%, rgba(61,107,53,0.3) 0%, transparent 50%),
+              radial-gradient(ellipse at 100% 0%, rgba(200,90,24,0.15) 0%, transparent 50%);
+}
+.pillars-head { position: relative; z-index: 1; margin-bottom: 3rem; }
+.pillars-head .eyebrow { color: var(--green2); }
+.pillars-head h2.sh { color: var(--white); }
+.pillars-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; position: relative; z-index: 1; }
+.p-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s; text-decoration: none;
+}
+.p-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.4); }
+.p-card-img { height: 240px; overflow: hidden; }
+.p-card-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.4s; }
+.p-card:hover .p-card-img img { transform: scale(1.05); }
+.p-card-body { padding: 1.8rem 1.6rem; }
+.p-card-tag { font-size: 0.65rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pc); margin-bottom: 0.5rem; }
+.p-card-body h3 { font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; color: var(--white); margin-bottom: 0.6rem; }
+.p-card-body p { font-size: 0.87rem; line-height: 1.7; color: rgba(255,255,255,0.52); }
+.p-card-link { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pc); }
+
+/* FEATURED EVENT */
+#event { background: var(--offwhite); }
+.event-wrap {
+  display: grid; grid-template-columns: 280px 1fr;
+  border: 1px solid var(--border); border-radius: 4px;
+  overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+  background: var(--white); margin-top: 2rem;
+}
+.event-img-panel { position: relative; overflow: hidden; }
+.event-img-panel img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
+.event-img-panel::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 55%);
+}
+.event-img-overlay { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; z-index: 2; color: white; }
+.event-img-overlay .badge { background: var(--orange); font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.28rem 0.7rem; border-radius: 100px; display: inline-block; margin-bottom: 0.5rem; }
+.event-img-overlay .big-date { font-family: 'Merriweather', serif; font-size: 3.2rem; font-weight: 700; line-height: 1; }
+.event-img-overlay .date-sub { font-size: 0.75rem; font-weight: 700; opacity: 0.7; letter-spacing: 0.08em; }
+.event-body { padding: 2.8rem; }
+.event-body h3 { font-family: 'Merriweather', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--dark); margin-bottom: 0.8rem; }
+.event-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem; }
+.e-detail { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.e-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.event-body p { font-size: 0.95rem; line-height: 1.8; color: #555; margin-bottom: 1.3rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+.tag { padding: 0.3rem 0.9rem; border-radius: 100px; border: 1.5px solid var(--border); font-size: 0.72rem; font-weight: 700; color: #555; }
+
+/* QUOTE */
+#quote { background: var(--orange); padding: 5rem 2rem; text-align: center; }
+.q-text { font-family: 'Merriweather', serif; font-size: clamp(1.3rem, 3.5vw, 2.3rem); font-weight: 700; font-style: italic; color: white; max-width: 740px; margin: 0 auto 1rem; line-height: 1.5; }
+.q-attr { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+/* MISSION */
+#mission { background: var(--dark); position: relative; overflow: hidden; }
+#mission::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse at 0% 50%, rgba(61,107,53,0.35) 0%, transparent 55%),
+              radial-gradient(ellipse at 100% 50%, rgba(200,90,24,0.2) 0%, transparent 55%);
+}
+.mission-inner { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+.mission-text .eyebrow { color: var(--green2); }
+.mission-text h2.sh { color: var(--white); }
+.mission-text p { font-size:0.97rem; line-height:1.85; color:rgba(255,255,255,0.58); margin-bottom:1rem; }
+.donate-box { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:4px; padding:2.8rem; text-align:center; }
+.donate-box .leaf { font-size:3.5rem; display:block; margin-bottom:1rem; animation:sway 4s ease-in-out infinite; }
+@keyframes sway { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg)} }
+.donate-box h3 { font-family:'Merriweather',serif; font-size:1.6rem; font-weight:700; color:white; margin-bottom:0.8rem; }
+.donate-box p { font-size:0.88rem; line-height:1.7; color:rgba(255,255,255,0.52); margin-bottom:1.5rem; }
+.donate-box .btn { display:block; width:100%; text-align:center; }
+.donate-box small { display:block; margin-top:0.8rem; font-size:0.7rem; color:rgba(255,255,255,0.25); }
+
+/* CONTACT */
+#contact { background: var(--offwhite); }
+.contact-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:5rem; margin-top:2rem; }
+.contact-left p { font-size:0.97rem; line-height:1.8; color:#555; margin-bottom:2rem; }
+.clinks { display:flex; flex-direction:column; }
+.clink { display:flex; align-items:center; gap:0.9rem; padding:0.9rem 0; border-bottom:1px solid var(--border); font-size:0.82rem; font-weight:600; color:var(--muted); text-decoration:none; transition:color 0.2s, padding-left 0.2s; }
+.clink:hover { color:var(--orange); padding-left:0.5rem; }
+.cf { display:flex; flex-direction:column; gap:1rem; }
+.cf input, .cf textarea { background:white; border:1.5px solid var(--border); padding:0.9rem 1.1rem; color:var(--text); font-family:'Montserrat',sans-serif; font-size:0.9rem; border-radius:3px; outline:none; transition:border-color 0.2s; }
+.cf input:focus, .cf textarea:focus { border-color:var(--orange); }
+.cf textarea { resize:vertical; min-height:130px; }
+.cf input::placeholder, .cf textarea::placeholder { color:#bbb; }
+
+/* FOOTER */
+footer { background:#252525; border-top:1px solid rgba(255,255,255,0.06); }
+.footer-main { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:3rem; padding:4rem 2rem 3rem; max-width:1100px; margin:0 auto; }
+.fb { font-size:0.95rem; font-weight:900; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange2); margin-bottom:0.8rem; }
+.footer-brand-col p { line-height:1.8; color:rgba(255,255,255,0.35); font-size:0.82rem; }
+.footer-col h4 { font-size:0.68rem; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:1rem; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+.footer-col ul a { color:rgba(255,255,255,0.35); text-decoration:none; font-size:0.82rem; transition:color 0.2s; }
+.footer-col ul a:hover { color:rgba(255,255,255,0.8); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.06); padding:1.5rem 2rem; max-width:1100px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; color:rgba(255,255,255,0.25); font-size:0.72rem; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .about-layout, .mission-inner, .contact-grid { grid-template-columns:1fr; gap:3rem; }
+  .pillars-grid { grid-template-columns:1fr 1fr; }
+  .event-wrap { grid-template-columns:1fr; }
+  .event-img-panel { height:300px; }
+  .stats-row { grid-template-columns:1fr 1fr; }
+  .stats-row .stat-box:nth-child(2) { border-right:none; }
+  .footer-main { grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .nav-menu { display:none; }
+  .pillars-grid { grid-template-columns:1fr; }
+  .footer-main { grid-template-columns:1fr; }
+  .about-img img { height:280px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-brand">Color Outside</a>
+  <ul class="nav-menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#pillars">Programs</a></li>
+    <li><a href="#event">Events</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#mission" class="nav-donate">Donate</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-logo"><img src="images/logo.png" alt="Color Outside logo" style="width:100%;height:auto;display:block;"></div>
+    <p class="hero-tagline">Recreation &nbsp;·&nbsp; Service &nbsp;·&nbsp; Leadership</p>
+    <p class="hero-headline">Bringing people of color outside —<br>to explore, lead, and belong.</p>
+    <div class="hero-btns">
+      <a href="#event" class="btn btn-orange">Upcoming Events</a>
+      <a href="#pillars" class="btn btn-ghost">Our Programs</a>
+    </div>
+  </div>
+  <a href="#about" class="scroll-hint">
+    <span>Explore</span>
+    <div class="scroll-arrow"></div>
+  </a>
+</section>
+
+<!-- TICKER -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-inner">
+    &nbsp;Recreation<span class="sep">◆</span>Service<span class="sep">◆</span>Leadership<span class="sep">◆</span>Community<span class="sep">◆</span>BIPOC Outdoors<span class="sep">◆</span>New Jersey<span class="sep">◆</span>Color Outside<span class="sep">◆</span>
+    Recreation<span class="sep">◆</span>Service<span class="sep">◆</span>Leadership<span class="sep">◆</span>Community<span class="sep">◆</span>BIPOC Outdoors<span class="sep">◆</span>New Jersey<span class="sep">◆</span>Color Outside<span class="sep">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-img">
+        <img src="images/about-group.jpg" loading="lazy" decoding="async" alt="Color Outside community group photo">
+        <div class="about-img-badge">Color Outside Community</div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="sh">Nature Belongs<br>to <span class="g">Everyone</span></h2>
+        <p>Color Outside is a non-profit dedicated to <strong>breaking barriers between people of color and the outdoors.</strong> We believe that parks, trails, rivers, and open skies belong to everyone.</p>
+        <p>Through intentional community building, guided outdoor experiences, and grassroots leadership development, we create spaces where BIPOC individuals and families feel <strong>safe, celebrated, and at home</strong> in nature.</p>
+        <p>We hike. We camp. We fish. We stargaze. We grow leaders. <em>And we do it all together.</em></p>
+        <a href="#pillars" class="btn btn-green" style="margin-top:1.5rem;">Our Programs</a>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-n">1K+</div><div class="stat-l">Community Members</div></div>
+      <div class="stat-box"><div class="stat-n g">74</div><div class="stat-l">Events &amp; Outings</div></div>
+      <div class="stat-box"><div class="stat-n">3</div><div class="stat-l">Core Pillars</div></div>
+      <div class="stat-box"><div class="stat-n g">NJ</div><div class="stat-l">Based in New Jersey</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="pillars">
+  <div class="container">
+    <div class="pillars-head">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="sh" style="color:#fff;">Our <span class="o">Programs</span></h2>
+    </div>
+    <div class="pillars-grid">
+      <a href="https://www.instagram.com/coloroutsideinc" target="_blank" class="p-card" style="--pc:var(--green2);">
+        <div class="p-card-img">
+          <img src="images/community-fishing.jpg" loading="lazy" decoding="async" alt="Fishing outing" style="object-position: center top;">
+        </div>
+        <div class="p-card-body">
+          <div class="p-card-tag">Community</div>
+          <h3>Get Outside</h3>
+          <p>We build community through shared time outdoors — bringing people of color together for hikes, camping, fishing, and the joy of being outside, together.</p>
+          <span class="p-card-link">Follow Us →</span>
+        </div>
+      </a>
+      <a href="#contact" class="p-card" style="--pc:var(--orange2);">
+        <div class="p-card-img">
+          <img src="images/service-event.jpg" loading="lazy" decoding="async" alt="Community event" style="object-position: center 35%;">
+        </div>
+        <div class="p-card-body">
+          <div class="p-card-tag">Service</div>
+          <h3>Give Back</h3>
+          <p>We steward the natural spaces we love through conservation, trail work, and environmental education in our communities.</p>
+          <span class="p-card-link">Volunteer →</span>
+        </div>
+      </a>
+      <a href="#contact" class="p-card" style="--pc:#e0c060;">
+        <div class="p-card-img">
+          <img src="images/leadership-horseback.jpg" loading="lazy" decoding="async" alt="Horseback riding" style="object-position: center 15%;">
+        </div>
+        <div class="p-card-body">
+          <div class="p-card-tag">Leadership</div>
+          <h3>Grow Leaders</h3>
+          <p>We develop the next generation of outdoor leaders — equipping BIPOC individuals with skills, confidence, and mentorship.</p>
+          <span class="p-card-link">Learn More →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- FEATURED EVENT -->
+<section id="event">
+  <div class="container">
+    <span class="eyebrow">Mark Your Calendar</span>
+    <h2 class="sh">Upcoming <span class="g">Events</span></h2>
+    <div class="event-wrap">
+      <div class="event-img-panel">
+        <img src="images/event-ice-fishing.jpg" loading="lazy" decoding="async" alt="Ice fishing workshop">
+        <div class="event-img-overlay">
+          <div class="badge">⭐ Featured Event</div>
+          <div class="big-date">MAY 16</div>
+          <div class="date-sub">2026 &nbsp;·&nbsp; Camp Out</div>
+        </div>
+      </div>
+      <div class="event-body">
+        <h3>Camp Out</h3>
+        <div class="event-meta">
+          <span class="e-detail"><span class="e-dot"></span>Saturday, May 16, 2026</span>
+          <span class="e-detail"><span class="e-dot"></span>NJ School of Conservation, Branchville NJ</span>
+        </div>
+        <p>Join us for a weekend of adventure under the stars. Sleep beneath an open sky, reel in your catch at dawn, and discover the wonder of stargazing in true darkness. Limited spots available.</p>
+        <div class="tags">
+          <span class="tag">🥾 Hiking</span>
+          <span class="tag">🎣 Fishing</span>
+          <span class="tag">🌌 Stargazing</span>
+          <span class="tag">⛺ Camping</span>
+        </div>
+        <a href="https://forms.gle/MQf3RkY8Fi8inxZC6" target="_blank" class="btn btn-orange">Reserve Your Spot →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section id="quote">
+  <div class="container">
+    <p class="q-text">"Life is either a daring adventure or nothing at all."</p>
+    <p class="q-attr">— Helen Keller</p>
+  </div>
+</section>
+
+<!-- MISSION + DONATE -->
+<section id="mission">
+  <div class="container">
+    <div class="mission-inner">
+      <div class="mission-text">
+        <span class="eyebrow">Our Mission</span>
+        <h2 class="sh">Building the <span class="g">Future</span><br>of the Outdoors</h2>
+        <p>Color Outside promotes recreation, service, and leadership among BIPOC communities through engagement in the outdoors. We are building a generation of diverse outdoor stewards in New Jersey and beyond.</p>
+        <p>We bridge communities of color to nature — hosting programs that meet people where they are and open doors they didn't know existed.</p>
+        <a href="https://www.instagram.com/coloroutsideinc" target="_blank" class="btn btn-green" style="margin-top:0.5rem;">Follow Our Journey</a>
+      </div>
+      <div class="donate-box">
+        <span class="leaf"><img src="images/support-icon.png" loading="lazy" decoding="async" alt="Support" style="width:90px;height:auto;display:inline-block;"></span>
+        <h3>Support the Mission</h3>
+        <p>Your donation funds gear, transportation, and event costs — removing barriers so anyone can experience the outdoors. Every dollar gets someone outside.</p>
+        <a href="#contact" class="btn btn-orange">Donate Today</a>
+        <small>Color Outside Inc. is a registered 501(c)(3) non-profit organization. All donations are tax-deductible to the fullest extent allowed by law.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="eyebrow">Say Hello</span>
+    <h2 class="sh">Get In <span class="g">Touch</span></h2>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <p>Have a question? Want to partner with us, volunteer, or just say hi? We'd love to hear from you. Color Outside is built on community — and that starts with a conversation.</p>
+        <div class="clinks">
+          <a href="https://www.instagram.com/coloroutsideinc" target="_blank" class="clink">📸 &nbsp;@coloroutsideinc on Instagram</a>
+          <a href="https://forms.gle/MQf3RkY8Fi8inxZC6" target="_blank" class="clink">📋 &nbsp;Event Sign-Up Form</a>
+        </div>
+      </div>
+      <div class="cf">
+        <input type="text" placeholder="Your name">
+        <input type="email" placeholder="Email address">
+        <textarea placeholder="Your message…"></textarea>
+        <button type="button" class="btn btn-orange" style="align-self:flex-start;">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+    <div class="footer-brand-col">
+      <div class="fb">Color Outside</div>
+      <p>Promoting recreation, service, and leadership among BIPOC communities through engagement in the outdoors. Based in New Jersey.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Organization</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#pillars">Programs</a></li>
+        <li><a href="#event">Events</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><a href="https://forms.gle/MQf3RkY8Fi8inxZC6" target="_blank">Sign Up</a></li>
+        <li><a href="#contact">Volunteer</a></li>
+        <li><a href="#mission">Donate</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.instagram.com/coloroutsideinc" target="_blank">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Color Outside Inc. · Non-Profit Organization · New Jersey</span>
+    <span>Designed with 🌿 for the outdoors</span>
+  </div>
+</footer>
+
+</body>
+</html>
